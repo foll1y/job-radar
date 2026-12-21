@@ -28,18 +28,22 @@
 12. **hh.ru** — официальное API (удалёнка, частичная/проектная занятость). *Примечание: с некоторых IP дата-центров hh.ru отвечает `403`; при запуске с домашнего IP или с OAuth-токеном `HH_ACCESS_TOKEN` работает напрямую.*
 
 ## Быстрый старт локально
+При первом запуске `./start.sh` сам создаст `backend/.venv`, установит Python-пакеты из `requirements.txt` и выполнит `npm install` во `frontend/` *(требуются `python3` 3.10+ с `venv` и `Node.js` 18+)*:
 ```bash
 chmod +x start.sh
 ./start.sh
 ```
-Или раздельно:
+Или вручную / раздельно:
 ```bash
 # Backend
 cd backend
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
 
 # Frontend
 cd frontend
+npm install
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 Откройте `http://localhost:5173` и нажмите **Обновить** для первого сбора вакансий.
