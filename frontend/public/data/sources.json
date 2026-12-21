@@ -1,5 +1,20 @@
 [
   {
+    "source": "geekjob",
+    "display_name": "GeekJob.ru",
+    "description": "Открытый JSON API IT/Digital-вакансий (удалёнка и частичная занятость).",
+    "enabled": true,
+    "mode": "free",
+    "supports_api": false,
+    "has_api_key": false,
+    "masked_api_key": "",
+    "extra_config": {},
+    "last_sync_at": "2026-12-21T12:01:13.636990",
+    "last_sync_status": "ok",
+    "last_sync_message": "Собрано 45 удалённых/part-time вакансий из GeekJob JSON API.",
+    "last_sync_count": 45
+  },
+  {
     "source": "habr",
     "display_name": "Хабр Карьера",
     "description": "Открытый RSS-фид удалённых вакансий (поддержка, модерация, тестирование).",
@@ -9,10 +24,10 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:03.664758",
+    "last_sync_at": "2026-12-21T12:01:11.300611",
     "last_sync_status": "ok",
-    "last_sync_message": "Собрано 45 вакансий из RSS Хабр Карьеры (всего в выдаче 90).",
-    "last_sync_count": 45
+    "last_sync_message": "Собрано 60 вакансий из RSS Хабр Карьеры (всего в выдаче 104).",
+    "last_sync_count": 60
   },
   {
     "source": "hh",
@@ -24,7 +39,7 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:05.693439",
+    "last_sync_at": "2026-12-21T12:01:13.369424",
     "last_sync_status": "error",
     "last_sync_message": "hh.ru ограничил запрос с текущего IP или требует HH_ACCESS_TOKEN; при запуске с домашнего IP заработает напрямую.",
     "last_sync_count": 0
@@ -39,7 +54,7 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:04.282335",
+    "last_sync_at": "2026-12-21T12:01:11.848914",
     "last_sync_status": "ok",
     "last_sync_message": "Собрано 7 вакансий из Himalayas API.",
     "last_sync_count": 7
@@ -54,10 +69,10 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:03.397008",
+    "last_sync_at": "2026-12-21T12:01:10.935992",
     "last_sync_status": "ok",
-    "last_sync_message": "Собрано 38 карточек (бесплатный SSR-каталог).",
-    "last_sync_count": 38
+    "last_sync_message": "Собрано 65 карточек (бесплатный SSR-каталог).",
+    "last_sync_count": 65
   },
   {
     "source": "hirify",
@@ -69,7 +84,7 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:03.509452",
+    "last_sync_at": "2026-12-21T12:01:11.050769",
     "last_sync_status": "ok",
     "last_sync_message": "Собрано 29 карточек (бесплатный SSR; часть компаний скрыта до Hirify Plus).",
     "last_sync_count": 29
@@ -84,10 +99,40 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:05.008174",
+    "last_sync_at": "2026-12-21T12:01:12.688143",
     "last_sync_status": "ok",
     "last_sync_message": "Собрано 25 вакансий из Jobicy API.",
     "last_sync_count": 25
+  },
+  {
+    "source": "rabota",
+    "display_name": "Rabota.ru",
+    "description": "Удалённые вакансии техподдержки, операторов чата и модераторов с Rabota.ru.",
+    "enabled": true,
+    "mode": "free",
+    "supports_api": false,
+    "has_api_key": false,
+    "masked_api_key": "",
+    "extra_config": {},
+    "last_sync_at": "2026-12-21T12:01:14.101441",
+    "last_sync_status": "ok",
+    "last_sync_message": "Собрано 33 удалённых вакансий с Rabota.ru.",
+    "last_sync_count": 33
+  },
+  {
+    "source": "remotejob",
+    "display_name": "Remote-job.ru",
+    "description": "Российская доска удалённых вакансий и проектных заданий (SSR).",
+    "enabled": true,
+    "mode": "free",
+    "supports_api": false,
+    "has_api_key": false,
+    "masked_api_key": "",
+    "extra_config": {},
+    "last_sync_at": "2026-12-21T12:01:13.909112",
+    "last_sync_status": "ok",
+    "last_sync_message": "Собрано 40 вакансий/заданий с Remote-job.ru.",
+    "last_sync_count": 40
   },
   {
     "source": "remotive",
@@ -99,10 +144,25 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:04.084317",
+    "last_sync_at": "2026-12-21T12:01:11.641265",
     "last_sync_status": "ok",
     "last_sync_message": "Собрано 13 вакансий из Remotive API.",
     "last_sync_count": 13
+  },
+  {
+    "source": "telegram",
+    "display_name": "Telegram-каналы РФ",
+    "description": "Публичные ленты активных каналов (Finder.work, IT Поддержка, Норм работа, Фриланс Таверна, Young & Junior, dddwork, careerspace, Remote-job TG).",
+    "enabled": true,
+    "mode": "free",
+    "supports_api": false,
+    "has_api_key": false,
+    "masked_api_key": "",
+    "extra_config": {},
+    "last_sync_at": "2026-12-21T12:01:14.728204",
+    "last_sync_status": "ok",
+    "last_sync_message": "Собрано 65 постов из 8 публичных Telegram-каналов.",
+    "last_sync_count": 65
   },
   {
     "source": "wwr",
@@ -114,7 +174,7 @@
     "has_api_key": false,
     "masked_api_key": "",
     "extra_config": {},
-    "last_sync_at": "2026-12-21T11:38:05.687818",
+    "last_sync_at": "2026-12-21T12:01:13.364643",
     "last_sync_status": "ok",
     "last_sync_message": "Собрано 25 вакансий из WeWorkRemotely RSS.",
     "last_sync_count": 25

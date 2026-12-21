@@ -28,6 +28,14 @@ _SCAM_CRYPTO_DROP = re.compile(
     r"(p2p\s*арбитраж|арбитраж крипт|дроп\b|обнал|выкуп товаров|лайки за деньги|платное обучение|предоплата за доступ)",
     re.I,
 )
+_SCAM_TYPING_RE = re.compile(
+    r"(перепечатк\w*.{0,45}(?:текст|рукопис|скан|word|страниц)|наборщик\w*\s+текст|набор текста на дому|оцифровк\w*\s+текст)",
+    re.I | re.S,
+)
+_SCAM_FAKE_REVIEWS_RE = re.compile(
+    r"(написани\w*\s+отзыв\w*\s+за\s+деньги|платные отзывы|выкуп\w*\s+(?:wb|wildberries|ozon|товар)|задания за лайки)",
+    re.I,
+)
 _PART_TIME_EXPLICIT_RE = re.compile(
     r"(подработк|частичная занятость|неполный день|2[-–]4\s*часа|3[-–]4\s*часа|4\s*часа в день|10[-–]20\s*(?:hours|hrs)|15[-–]20\s*(?:hours|hrs)|20\s*(?:hours|hrs)\s*(?:per|a|/)\s*week|part[-_ ]?time|parttime|freelance|фриланс|проектная работа|project[- ]based|independent contractor|contract (?:role|position)|1099\b|temporary (?:role|position))",
     re.I,
@@ -143,6 +151,18 @@ def score_vacancy(
     if _SCAM_CRYPTO_DROP.search(blob):
         trust -= 4.0
         red.append({"code": "scam_crypto_drop", "label": "Признаки крипта/дроп/предоплата"})
+
+    if _SCAM_TYPING_RE.search(blob):
+        trust -= 4.5
+        red.append({"code": "scam_typing_job", "label": "Классический скам: перепечатка / набор текста"})
+
+    if _SCAM_FAKE_REVIEWS_RE.search(blob):
+        trust -= 4.0
+        red.append({"code": "scam_fake_reviews", "label": "Риск скама: платные отзывы / выкупы"})
+
+    if (company.name or "").strip().lower().startswith(("рекрутер ", "частный рекрутер")):
+        trust -= 0.8
+        red.append({"code": "private_recruiter", "label": "Частный рекрутер / посредник"})
 
     if (
         (company.normalized_name == "__unknown__" and not company.domain)

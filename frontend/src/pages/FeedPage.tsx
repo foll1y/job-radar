@@ -30,7 +30,21 @@ const GEO_OPTIONS = [
   { value: 'US / Americas', label: 'US / Americas' },
 ];
 
-const ALL_SOURCE_KEYS = ['hirehi', 'hirify', 'habr', 'remotive', 'himalayas', 'jobicy', 'wwr', 'hh', 'manual'];
+const ALL_SOURCE_KEYS = [
+  'hirehi',
+  'hirify',
+  'habr',
+  'geekjob',
+  'remotejob',
+  'rabota',
+  'telegram',
+  'remotive',
+  'himalayas',
+  'jobicy',
+  'wwr',
+  'hh',
+  'manual',
+];
 
 export function FeedPage({
   sources,
@@ -185,6 +199,16 @@ export function FeedPage({
           <div>
             <h2 className="filter-section-title">Быстрые фильтры</h2>
             <div className="chip-grid">
+              <button
+                type="button"
+                className={`chip ${geo === 'РФ / СНГ' ? 'active' : ''}`}
+                onClick={() => {
+                  setGeo((v) => (v === 'РФ / СНГ' ? 'all' : 'РФ / СНГ'));
+                  setOffset(0);
+                }}
+              >
+                Только РФ / СНГ
+              </button>
               <button
                 type="button"
                 className={`chip ${partTimeOnly ? 'active' : ''}`}
@@ -375,7 +399,7 @@ export function FeedPage({
               <h3>Пока пусто</h3>
               <p>
                 {total === 0 && !debouncedQuery && selectedSources.length === 0 && !partTimeOnly && !noCalls && !withSalary && minTrust === 0 && minCompat === 0
-                  ? 'База вакансий пуста. Запустите сбор из бесплатных источников (HireHi, Hirify, Хабр, Remotive, Himalayas, Jobicy, WWR).'
+                  ? 'База вакансий пуста. Запустите сбор из бесплатных источников (HireHi, Hirify, Хабр, GeekJob, Remote-job, Rabota.ru, Telegram-каналы, Remotive, Himalayas, Jobicy, WWR).'
                   : 'По текущим фильтрам ничего не нашлось. Попробуйте ослабить фильтры или обновить ленту.'}
               </p>
               <div className="inline-row" style={{ marginTop: 6 }}>

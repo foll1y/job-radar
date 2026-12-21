@@ -404,3 +404,140 @@ def test_real_russian_chat_part_time_ranks_above_fulltime_sales():
     assert s_chat.compat_score >= 8.5
     assert s_chat.compat_score > s_sales.compat_score + 5.0
 
+
+def test_ru_typing_scam_and_private_recruiter():
+    now = datetime.now(timezone.utc)
+    comp = Company(
+        name="Рекрутер Игорь",
+        normalized_name="рекрутер игорь",
+        is_hidden_placeholder=False,
+    )
+    vac = Vacancy(
+        title="Перепечатка 56 страниц с рукописного текста в Word",
+        normalized_title="перепечатка 56 страниц с рукописного текста в word",
+        company_id=1,
+        description="Нужен наборщик текста на дому, оплата после сдачи.",
+        salary_min=100000,
+        salary_max=100000,
+        salary_currency="RUB",
+        salary_text="100K ₽",
+        employment_type="part_time",
+        work_format="unknown",
+        is_remote=True,
+        geo_tag="РФ / СНГ",
+        published_at=now,
+        repost_count=1,
+    )
+    res = score_vacancy(vac, comp, [], now=now)
+    codes = {f["code"] for f in res.red_flags}
+    assert "scam_typing_job" in codes
+    assert "private_recruiter" in codes
+    assert res.trust_score <= 3.5
+
+
+def test_telegram_public_html_parser_and_ad_filter():
+    from app.collectors.telegram import parse_telegram_channel_html
+
+    sample_theyseeku = """
+    <div class="tgme_widget_message_wrap">
+      <div class="tgme_widget_message" data-post="theyseeku/41580">
+        <div class="tgme_widget_message_text">Специалист чат-поддержки<br/>от 60 000 до 80 000 ₽<br/>Финтех Альфа<br/><br/>О компании: Удалённая работа без звонков, гибкий график.<br/>Откликнуться: <a href="https://finder.work/vacancies/38961325">https://finder.work/vacancies/38961325</a></div>
+        <time datetime="2026-12-21T11:00:00+00:00"></time>
+      </div>
+    </div>
+    <div class="tgme_widget_message_wrap">
+      <div class="tgme_widget_message" data-post="theyseeku/41581">
+        <div class="tgme_widget_message_text">Курс со скидкой #реклама erid: 12345 Записывайся на интенсив по разработке уже сегодня и получи бонусы!</div>
+        <time datetime="2026-12-21T11:05:00+00:00"></time>
+      </div>
+    </div>
+    """
+    items = parse_telegram_channel_html("theyseeku", sample_theyseeku)
+    assert len(items) == 1
+    assert items[0].title == "Специалист чат-поддержки"
+    assert items[0].company_name == "Финтех Альфа"
+    assert items[0].salary_text is not None and "60 000" in items[0].salary_text
+    assert items[0].url == "https://finder.work/vacancies/38961325"
+
+    sample_call = """
+    <div class="tgme_widget_message_wrap">
+      <div class="tgme_widget_message" data-post="call_rabota/1227">
+        <div class="tgme_widget_message_text">#middle #100k #гибрид<br/><br/>Интерлизинг | Специалист технической поддержки (L1)<br/>до 110 000 ₽ за месяц<br/>Формат работы: гибрид (Москва)<br/>Прием обращений пользователей через Service Desk, почту и внутренний портал компании.</div>
+        <time datetime="2026-12-21T10:40:54+00:00"></time>
+      </div>
+    </div>
+    """
+    items2 = parse_telegram_channel_html("call_rabota", sample_call)
+    assert len(items2) == 1
+    assert items2[0].company_name == "Интерлизинг"
+    assert items2[0].title == "Специалист технической поддержки (L1)"
+    assert items2[0].is_remote is False
+
+
+def test_remotejob_parser_extracts_ogrn_salary_company_and_date():
+    from app.collectors.remotejob import RemoteJobCollector
+
+    html_sample = """
+    <div class="vacancy_item">
+      <div class="row">
+        <div>
+          <h2>
+            <a href="/vacancy/show/1556039/administrator-po-rabote-s-otzyvami">Администратор по работе с отзывами</a>
+            <small>21 декабря 2026,</small>
+            <small><a href="https://remote-job.ru/search?companyName=ООО+Биз+Тех">ООО Биз Тех</a></small>
+            <small><i class="fa fa-check" title="Работодатель подтвердил ОГРН / ОГРНИП"></i></small>
+          </h2>
+          <h3>от 80 000 до 100 000 руб.</h3>
+          <p>Ответы на отзывы клиентов по согласованным правилам в удалённом формате.</p>
+        </div>
+      </div>
+    </div>
+    """
+    items = RemoteJobCollector()._parse_html(html_sample, search_type="vacancy")
+    assert len(items) == 1
+    it = items[0]
+    assert it.external_id == "vacancy-1556039"
+    assert it.company_name == "ООО Биз Тех"
+    assert it.salary_text == "от 80 000 до 100 000 руб."
+    assert it.source_trusted_employer is True
+    assert it.published_at is not None and it.published_at.year == 2026 and it.published_at.month == 12 and it.published_at.day == 21
+
+
+def test_geekjob_parser_filters_non_remote_and_archived():
+    from app.collectors.geekjob import GeekJobCollector
+
+    raw = [
+        {
+            "id": "ok1",
+            "position": "Специалист поддержки",
+            "salary": "60K ₽",
+            "country": "Россия",
+            "city": None,
+            "jobFormat": {"remote": True, "parttime": True, "inhouse": False},
+            "log": {"modify": "21 декабря", "archived": None},
+            "company": {"type": 1, "name": "ТехПродукт"},
+            "sortOrder": "20261221120000",
+        },
+        {
+            "id": "office1",
+            "position": "Сисадмин в офис",
+            "jobFormat": {"remote": False, "parttime": False, "inhouse": True},
+            "log": {"archived": None},
+            "company": {"type": 1, "name": "Завод"},
+        },
+        {
+            "id": "arch1",
+            "position": "Старая вакансия",
+            "jobFormat": {"remote": True, "parttime": False},
+            "log": {"archived": "2026-10-01"},
+            "company": {"type": 1, "name": "Архив"},
+        },
+    ]
+    items = GeekJobCollector()._parse_items(raw)
+    assert len(items) == 1
+    assert items[0].external_id == "ok1"
+    assert items[0].employment_type == "part_time"
+    assert items[0].source_trusted_employer is True
+    assert items[0].published_at is not None and items[0].published_at.day == 21
+
+

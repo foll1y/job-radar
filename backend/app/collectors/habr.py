@@ -14,7 +14,7 @@ class HabrCareerCollector(BaseCollector):
     description = "Открытый RSS-фид удалённых вакансий (поддержка, модерация, тестирование)."
     supports_api = False
 
-    QUERIES = ("поддержка", "модератор", "тестировщик")
+    QUERIES = ("поддержка", "саппорт", "модератор", "тестировщик", "оператор", "ассистент")
 
     async def collect(self, config: SourceConfig) -> CollectResult:
         items: list[RawVacancy] = []
@@ -41,7 +41,7 @@ class HabrCareerCollector(BaseCollector):
         if not items and errors:
             return CollectResult(items=[], status="error", message="; ".join(errors))
         status = "partial" if errors else "ok"
-        capped = items[:45]
+        capped = items[:60]
         return CollectResult(
             items=capped,
             status=status,

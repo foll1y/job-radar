@@ -25,6 +25,8 @@ class HireHiCollector(BaseCollector):
 
     LISTING_URLS = (
         ("https://hirehi.ru/remote-technical-support-specialist-jobs", False),
+        ("https://hirehi.ru/remote-technical-support-engineer-jobs", False),
+        ("https://hirehi.ru/remote-qa-jobs", False),
         ("https://hirehi.ru/remote-russia-jobs", True),
     )
 
@@ -58,11 +60,12 @@ class HireHiCollector(BaseCollector):
 
         if not items and errors:
             return CollectResult(items=[], status="error", message="; ".join(errors))
+        capped = items[:65]
         status = "partial" if errors else "ok"
-        msg = f"Собрано {len(items)} карточек (бесплатный SSR-каталог)."
+        msg = f"Собрано {len(capped)} карточек (бесплатный SSR-каталог)."
         if errors:
             msg += f" Ошибки: {'; '.join(errors)}"
-        return CollectResult(items=items[:45], status=status, message=msg)
+        return CollectResult(items=capped, status=status, message=msg)
 
     def _parse_listing_html(self, html_text: str, filter_relevant: bool = False) -> list[RawVacancy]:
         soup = BeautifulSoup(html_text, "lxml")
